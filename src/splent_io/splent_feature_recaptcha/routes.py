@@ -1,8 +1,11 @@
 from flask import flash, redirect, render_template, request, url_for
-from flask_login import login_required
 
 from splent_io.splent_feature_recaptcha import recaptcha_bp
+from splent_framework.decorators.decorators import role_required
 from splent_framework.services.service_locator import service_proxy
+
+# Only the panel's accounts manage this content (as in settings and theme).
+PANEL_ROLES = ("admin",)
 
 # Setting keys edited by the Captcha settings panel.
 CAPTCHA_FIELDS = [
@@ -12,7 +15,7 @@ CAPTCHA_FIELDS = [
 
 
 @recaptcha_bp.route("/admin/captcha", methods=["GET", "POST"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_settings():
     """Captcha settings panel for Google reCAPTCHA.
 
