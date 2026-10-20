@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_recaptcha"
-version = "0.2.2"
+version = "0.3.0"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "LGPL-3.0-or-later"
@@ -39,7 +39,7 @@ archetype = "light"
 
 [tool.splent.contract.provides]
 routes     = ["/admin/captcha"]
-blueprints = []
+blueprints = ["recaptcha_bp"]
 models     = []
 commands   = ["hello"]
 hooks      = ["layout.authenticated_sidebar"]
@@ -48,17 +48,20 @@ signals    = []
 translations = []
 docker     = []
 
+[tool.splent.contract.provides.commands_help]
+hello = { usage = "", help = "Example command \u2014 replace with your own." }
+
 [tool.splent.contract.requires]
 features = ["settings"]
 env_vars = ["RECAPTCHA_SECRET_KEY", "RECAPTCHA_SITE_KEY"]
-signals  = ["comment-submitting", "contact-submitting"]
+signals  = ["careers-submitting", "comment-submitting", "contact-submitting"]
 
 [tool.splent.contract.extensible]
 services  = ["CaptchaService"]
 templates = ["recaptcha/admin/settings.html"]
 models    = []
 hooks     = ["layout.authenticated_sidebar"]
-routes    = false
+routes    = true
 
 # ── Configuration ─────────────────────────────────────────────────────────
 # The defaults are Google's documented reCAPTCHA v2 TEST keys, which always
