@@ -28,13 +28,14 @@ exclude = ["*.tests", "*.tests.*"]
 cli_version = "1.11.0"
 
 # ── Feature Contract (auto-generated) ────────────────────────────────────────
-# Do not edit manually — re-run `splent feature:contract --write` to refresh.
-# Preserved across refreshes: description, category, tags, env,
-# requires.features_manual (dependencies invisible to static analysis)
+# Run `splent feature:contract --write` to refresh it from the source.
+# A refresh keeps description, category, tags, env,
+# requires.features_manual (dependencies invisible to static analysis),
+# requires.features_optional (what the scan infers is added to it)
 # and provides.routes_manual (routes built from configuration at
 # registration time, which have no literal path to find in source).
 [tool.splent.contract]
-description = "Google reCAPTCHA protection for comment and contact forms"
+description = "Google reCAPTCHA v2 as the provider of captcha, which asks it for the answers of the forms it protects"
 archetype = "light"
 
 [tool.splent.contract.provides]
@@ -43,7 +44,7 @@ blueprints = ["recaptcha_bp"]
 models     = []
 commands   = ["hello"]
 hooks      = ["layout.authenticated_sidebar"]
-services   = ["CaptchaService"]
+services   = ["RecaptchaService"]
 signals    = []
 translations = []
 docker     = []
@@ -52,12 +53,12 @@ docker     = []
 hello = { usage = "", help = "Example command \u2014 replace with your own." }
 
 [tool.splent.contract.requires]
-features = ["settings"]
+features = ["captcha", "settings"]
 env_vars = ["RECAPTCHA_SECRET_KEY", "RECAPTCHA_SITE_KEY"]
-signals  = ["careers-submitting", "comment-submitting", "contact-submitting"]
+signals  = []
 
 [tool.splent.contract.extensible]
-services  = ["CaptchaService"]
+services  = ["RecaptchaService"]
 templates = ["recaptcha/admin/settings.html"]
 models    = []
 hooks     = ["layout.authenticated_sidebar"]

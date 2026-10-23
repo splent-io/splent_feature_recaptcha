@@ -3,21 +3,25 @@ from flask import current_app
 from markupsafe import Markup
 
 from splent_framework.services.service_locator import service_proxy
+from splent_io.splent_feature_captcha import CaptchaService
 
 VERIFY_URL = "https://www.google.com/recaptcha/api/siteverify"
 
 
-class RecaptchaService:
-    """Google reCAPTCHA v2 — a CAPTCHA that protects forms from spam.
+class RecaptchaService(CaptchaService):
+    """Google reCAPTCHA v2, a CAPTCHA that protects forms from spam.
 
-    A utility service with no DB model. Registered under the generic
-    ``CaptchaService`` name (the alternative to cloudflare). Templates use the
-    captcha_widget()/captcha_script() helpers; routes call verify() before
-    accepting a submission.
+    A utility service with no DB model. It implements captcha's
+    CaptchaService and registers through captcha, which draws the widget on
+    the forms it protects and asks verify() for their answers, as it does
+    with cloudflare and captcha_image.
 
     Keys are read from runtime SettingsService first (admin panel), then fall
     back to the product config (RECAPTCHA_SITE_KEY / RECAPTCHA_SECRET_KEY).
     """
+
+    # Where Google's widget posts its token.
+    field_name = "g-recaptcha-response"
 
     def _setting(self, key):
         try:
