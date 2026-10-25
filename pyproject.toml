@@ -11,8 +11,6 @@ license = "LGPL-3.0-or-later"
 license-files = ["COPYING", "COPYING.LESSER"]
 
 dependencies = [
-    # has_role, which hides the admin link from the accounts the panel
-    # refuses, lives in the framework since 1.19.0.
     "splent_framework>=1.19.0",
 ]
 
@@ -27,13 +25,6 @@ exclude = ["*.tests", "*.tests.*"]
 [tool.splent]
 cli_version = "1.11.0"
 
-# ── Feature Contract (auto-generated) ────────────────────────────────────────
-# Run `splent feature:contract --write` to refresh it from the source.
-# A refresh keeps description, category, tags, env,
-# requires.features_manual (dependencies invisible to static analysis),
-# requires.features_optional (what the scan infers is added to it)
-# and provides.routes_manual (routes built from configuration at
-# registration time, which have no literal path to find in source).
 [tool.splent.contract]
 description = "Google reCAPTCHA v2 as the provider of captcha, which asks it for the answers of the forms it protects"
 archetype = "light"
@@ -61,11 +52,6 @@ models    = []
 hooks     = ["layout.authenticated_sidebar"]
 routes    = true
 
-# ── Configuration ─────────────────────────────────────────────────────────
-# The defaults are Google's documented reCAPTCHA v2 TEST keys, which always
-# pass, so development works out of the box. A production product sets its
-# real pair in its own .env, or from the admin panel, which wins at request
-# time.
 [tool.splent.config]
 RECAPTCHA_SITE_KEY = "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"
 RECAPTCHA_SECRET_KEY = "6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe"
