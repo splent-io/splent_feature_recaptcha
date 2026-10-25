@@ -42,15 +42,12 @@ archetype = "light"
 routes     = ["/admin/captcha"]
 blueprints = ["recaptcha_bp"]
 models     = []
-commands   = ["hello"]
+commands   = []
 hooks      = ["layout.authenticated_sidebar"]
 services   = ["RecaptchaService"]
 signals    = []
 translations = []
 docker     = []
-
-[tool.splent.contract.provides.commands_help]
-hello = { usage = "", help = "Example command \u2014 replace with your own." }
 
 [tool.splent.contract.requires]
 features = ["captcha", "settings"]
