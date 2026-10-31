@@ -12,7 +12,10 @@ from flask import Flask
 from splent_framework.services.service_locator import get_service_class
 from splent_io.splent_feature_captcha.services import CaptchaService
 from splent_io.splent_feature_recaptcha import init_feature, inject_context_vars
-from splent_io.splent_feature_recaptcha.services import RecaptchaService
+from splent_io.splent_feature_recaptcha.services import (
+    TEST_SECRET_KEY,
+    RecaptchaService,
+)
 
 SITE_KEY = "a-site-key"
 
@@ -60,6 +63,14 @@ def test_without_a_site_key_nothing_is_drawn(app):
 
     assert str(RecaptchaService().widget()) == ""
     assert str(RecaptchaService().script_tag()) == ""
+
+
+def test_without_a_secret_googles_test_secret_is_used(app):
+    """The secret has no default in a committed file; development still
+    works on Google's public test pair."""
+    app.config["RECAPTCHA_SECRET_KEY"] = ""
+
+    assert RecaptchaService().secret_key() == TEST_SECRET_KEY
 
 
 def test_without_a_token_the_answer_is_refused(app):

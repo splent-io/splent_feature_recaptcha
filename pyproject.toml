@@ -54,4 +54,8 @@ routes    = true
 
 [tool.splent.config]
 RECAPTCHA_SITE_KEY = "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"
-RECAPTCHA_SECRET_KEY = "6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe"
+RECAPTCHA_SECRET_KEY = ""
+
+[tool.splent.config_schema]
+RECAPTCHA_SITE_KEY = { type = "str", bind = "deploy", help = "The reCAPTCHA v2 site key. Google's public test key by default, which every answer passes." }
+RECAPTCHA_SECRET_KEY = { type = "secret", help = "The reCAPTCHA v2 secret key. Empty uses Google's public test secret, which every answer passes." }

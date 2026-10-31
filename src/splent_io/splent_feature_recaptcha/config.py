@@ -1,21 +1,13 @@
 """Google reCAPTCHA v2 configuration (anti-spam CAPTCHA).
 
-Set RECAPTCHA_SITE_KEY / RECAPTCHA_SECRET_KEY in the product's .env (dev/prod),
-or configure them from the admin panel. Defaults are Google's official TEST
-keys (always pass), so development works out of the box.
+[tool.splent.config_schema] in pyproject.toml declares RECAPTCHA_SITE_KEY
+and RECAPTCHA_SECRET_KEY, the secret as a secret, and the framework resolves
+them into app.config, typed, right after inject_config. The admin panel may
+store others, which win. The site key defaults to Google's public test key,
+and an empty secret falls back to Google's public test secret in
+services.py, so development works out of the box.
 """
-
-import os
-
-# Google's documented reCAPTCHA v2 test keys: always pass, safe for dev.
-_TEST_SITE_KEY = "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"
-_TEST_SECRET_KEY = "6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe"
 
 
 def inject_config(app):
-    app.config.update(
-        {
-            "RECAPTCHA_SITE_KEY": os.getenv("RECAPTCHA_SITE_KEY", _TEST_SITE_KEY),
-            "RECAPTCHA_SECRET_KEY": os.getenv("RECAPTCHA_SECRET_KEY", _TEST_SECRET_KEY),
-        }
-    )
+    """Nothing to derive: the framework resolves every declared key."""

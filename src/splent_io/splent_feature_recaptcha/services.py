@@ -9,6 +9,12 @@ from splent_io.splent_feature_captcha import CaptchaService
 
 VERIFY_URL = "https://www.google.com/recaptcha/api/siteverify"
 
+#: Google's documented reCAPTCHA v2 test secret, the pair of the test site
+#: key RECAPTCHA_SITE_KEY defaults to: every answer passes, so it suits
+#: development only. Used while neither the panel nor the deployment gives
+#: a secret.
+TEST_SECRET_KEY = "6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe"
+
 #: What Google's widget loads, for the page's Content-Security-Policy
 #: (csp.ask in init_feature; the product approves it in [tool.splent.csp]).
 CSP_SOURCES = {
@@ -54,7 +60,7 @@ class RecaptchaService(CaptchaService):
         value = self._setting("recaptcha_secret_key")
         if value:
             return value
-        return current_app.config.get("RECAPTCHA_SECRET_KEY", "")
+        return current_app.config.get("RECAPTCHA_SECRET_KEY") or TEST_SECRET_KEY
 
     def enabled(self):
         return bool(self.site_key())
