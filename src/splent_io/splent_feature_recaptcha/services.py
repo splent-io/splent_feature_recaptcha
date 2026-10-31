@@ -2,10 +2,25 @@ import requests
 from flask import current_app
 from markupsafe import Markup
 
+from splent_framework.assets.feature_assets import mark_painted
+from splent_framework.managers.security_headers_manager import csp_nonce
 from splent_framework.services.service_locator import service_proxy
 from splent_io.splent_feature_captcha import CaptchaService
 
 VERIFY_URL = "https://www.google.com/recaptcha/api/siteverify"
+
+#: What Google's widget loads, for the page's Content-Security-Policy
+#: (csp.ask in init_feature; the product approves it in [tool.splent.csp]).
+CSP_SOURCES = {
+    "script-src": [
+        "https://www.google.com/recaptcha/",
+        "https://www.gstatic.com/recaptcha/",
+    ],
+    "frame-src": [
+        "https://www.google.com/recaptcha/",
+        "https://recaptcha.google.com/recaptcha/",
+    ],
+}
 
 
 class RecaptchaService(CaptchaService):
@@ -48,15 +63,17 @@ class RecaptchaService(CaptchaService):
         key = self.site_key()
         if not key:
             return Markup("")
-        return Markup(f'<div class="g-recaptcha" data-sitekey="{key}"></div>')
+        return Markup('<div class="g-recaptcha" data-sitekey="{}"></div>').format(key)
 
     def script_tag(self):
         if not self.enabled():
             return Markup("")
+        # captcha draws it in the form's page: the page gets the sources.
+        mark_painted("recaptcha")
         return Markup(
-            '<script src="https://www.google.com/recaptcha/api.js"'
+            '<script src="https://www.google.com/recaptcha/api.js" nonce="{}"'
             " async defer></script>"
-        )
+        ).format(csp_nonce())
 
     def verify(self, token, remoteip=None):
         secret = self.secret_key()
