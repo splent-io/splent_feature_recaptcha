@@ -48,3 +48,35 @@ def test_the_sidebar_link_is_only_for_admins(test_client):
 
         login_user(db.session.get(User, user_id))
         assert recaptcha_admin_link() == ""
+
+
+def _stored(test_client):
+    from splent_framework.services.service_locator import service_proxy
+
+    with test_client.application.app_context():
+        return service_proxy("SettingsService").get("recaptcha_secret_key")
+
+
+def test_the_stored_secret_is_never_in_the_page(test_client):
+    _sign_in(test_client, "admin-recaptcha@example.com", "admin")
+    keys = {"recaptcha_site_key": "site-1", "recaptcha_secret_key": "hidden-1"}
+    page = test_client.post("/admin/captcha", data=keys, follow_redirects=True)
+
+    assert _stored(test_client) == "hidden-1"
+    assert "site-1" in page.text
+    assert "hidden-1" not in page.text
+    assert "A secret key is stored" in page.text
+
+
+def test_saving_without_a_secret_keeps_the_stored_one(test_client):
+    _sign_in(test_client, "admin-recaptcha@example.com", "admin")
+    test_client.post("/admin/captcha", data={"recaptcha_secret_key": "hidden-1"})
+
+    test_client.post("/admin/captcha", data={"recaptcha_site_key": "site-2"})
+    assert _stored(test_client) == "hidden-1"
+
+    test_client.post("/admin/captcha", data={"recaptcha_secret_key": "hidden-2"})
+    assert _stored(test_client) == "hidden-2"
+
+    test_client.post("/admin/captcha", data={"remove_secret_key": "1"})
+    assert not _stored(test_client)

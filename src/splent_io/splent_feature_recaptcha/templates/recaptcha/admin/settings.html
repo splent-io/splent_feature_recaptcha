@@ -31,16 +31,22 @@
                 </div>
                 <div class="col-12">
                     <label class="form-label" for="recaptcha_secret_key">Secret key</label>
+                    {# The stored secret is never written into the page. #}
                     <input type="password" name="recaptcha_secret_key" id="recaptcha_secret_key"
-                           class="form-control"
-                           value="{{ setting('recaptcha_secret_key', '') }}"
-                           autocomplete="off">
-                    <div class="form-text">The private key used server-side to verify submissions. Never share it.</div>
+                           class="form-control" value="" autocomplete="new-password">
+                    <div class="form-text">The private key used server-side to verify submissions. Once stored it is never shown again.</div>
+                    {% if secret_stored %}
+                        <div class="form-text">A secret key is stored. Leave the field empty to keep it, or type a new one to replace it.</div>
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" name="remove_secret_key" id="remove_secret_key" value="1">
+                            <label class="form-check-label" for="remove_secret_key">Remove the stored secret key</label>
+                        </div>
+                    {% endif %}
                 </div>
             </div>
 
             <div class="alert alert-info mt-3 mb-0">
-                Leave these blank to use Google's official <strong>test keys</strong>, which always pass —
+                Without keys the forms use Google's official <strong>test keys</strong>, which always pass —
                 handy for development but they do <em>not</em> protect your forms.
                 Get real keys for your domain at
                 <a href="https://www.google.com/recaptcha/admin" target="_blank" rel="noopener">
