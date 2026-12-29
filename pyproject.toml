@@ -37,7 +37,7 @@ commands   = []
 hooks      = ["layout.authenticated_sidebar"]
 services   = ["RecaptchaService"]
 signals    = []
-translations = []
+translations = ["es"]
 docker     = []
 
 [tool.splent.contract.requires]

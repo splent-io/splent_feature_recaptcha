@@ -1,10 +1,10 @@
 {% extends "base_template.html" %}
 
-{% block title %}Captcha — Google reCAPTCHA{% endblock %}
+{% block title %}{{ _('Captcha — Google reCAPTCHA') }}{% endblock %}
 
 {% block content %}
 <div class="d-flex flex-column align-items-start gap-2 mb-4">
-    <h1 class="h3 mb-0">Captcha — Google reCAPTCHA</h1>
+    <h1 class="h3 mb-0">{{ _('Captcha — Google reCAPTCHA') }}</h1>
 </div>
 
 {{ flashes() }}
@@ -13,44 +13,43 @@
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <div class="card mb-4">
         <div class="card-header">
-            <h2 class="h5 mb-0">reCAPTCHA keys</h2>
+            <h2 class="h5 mb-0">{{ _('reCAPTCHA keys') }}</h2>
         </div>
         <div class="card-body">
             <div class="row g-3">
                 <div class="col-12">
-                    <label class="form-label" for="recaptcha_site_key">Site key</label>
+                    <label class="form-label" for="recaptcha_site_key">{{ _('Site key') }}</label>
                     <input type="text" name="recaptcha_site_key" id="recaptcha_site_key"
                            class="form-control"
                            value="{{ setting('recaptcha_site_key', '') }}"
                            autocomplete="off">
-                    <div class="form-text">The public key embedded in the widget on your forms.</div>
+                    <div class="form-text">{{ _('The public key embedded in the widget on your forms.') }}</div>
                 </div>
                 <div class="col-12">
-                    <label class="form-label" for="recaptcha_secret_key">Secret key</label>
+                    <label class="form-label" for="recaptcha_secret_key">{{ _('Secret key') }}</label>
                     {# The stored secret is never written into the page. #}
                     <input type="password" name="recaptcha_secret_key" id="recaptcha_secret_key"
                            class="form-control" value="" autocomplete="new-password">
-                    <div class="form-text">The private key used server-side to verify submissions. Once stored it is never shown again.</div>
+                    <div class="form-text">{{ _('The private key used server-side to verify submissions. Once stored it is never shown again.') }}</div>
                     {% if secret_stored %}
-                        <div class="form-text">A secret key is stored. Leave the field empty to keep it, or type a new one to replace it.</div>
+                        <div class="form-text">{{ _('A secret key is stored. Leave the field empty to keep it, or type a new one to replace it.') }}</div>
                         <div class="form-check mt-2">
                             <input class="form-check-input" type="checkbox" name="remove_secret_key" id="remove_secret_key" value="1">
-                            <label class="form-check-label" for="remove_secret_key">Remove the stored secret key</label>
+                            <label class="form-check-label" for="remove_secret_key">{{ _('Remove the stored secret key') }}</label>
                         </div>
                     {% endif %}
                 </div>
             </div>
 
             <div class="alert alert-info mt-3 mb-0">
-                Without keys the forms use Google's official <strong>test keys</strong>, which always pass —
-                handy for development but they do <em>not</em> protect your forms.
-                Get real keys for your domain at
+                {{ _('Without keys the forms use the test keys Google publishes. They always pass, so they do not protect your forms.') }}
+                {{ _('Get the keys of your domain at') }}
                 <a href="https://www.google.com/recaptcha/admin" target="_blank" rel="noopener">
                     https://www.google.com/recaptcha/admin</a>.
             </div>
         </div>
     </div>
 
-    <button type="submit" class="btn btn-primary">Save</button>
+    <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
 </form>
 {% endblock %}

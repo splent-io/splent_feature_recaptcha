@@ -1,0 +1,41 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: splent_feature_recaptcha\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "A secret key is stored. Leave the field empty to keep it, or type a new one to replace it."
+msgstr "Hay una clave secreta guardada. Deja el campo vacío para conservarla o escribe otra para cambiarla."
+
+msgid "Captcha — Google reCAPTCHA"
+msgstr "Captcha de Google reCAPTCHA"
+
+msgid "Remove the stored secret key"
+msgstr "Borrar la clave secreta guardada"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Secret key"
+msgstr "Clave secreta"
+
+msgid "Site key"
+msgstr "Clave del sitio"
+
+msgid "The private key used server-side to verify submissions. Once stored it is never shown again."
+msgstr "La clave privada con la que el servidor comprueba los envíos. Una vez guardada no se vuelve a mostrar."
+
+msgid "The public key embedded in the widget on your forms."
+msgstr "La clave pública que va en los formularios."
+
+msgid "reCAPTCHA keys"
+msgstr "Claves de reCAPTCHA"
+
+msgid "Without keys the forms use the test keys Google publishes. They always pass, so they do not protect your forms."
+msgstr "Sin claves, los formularios usan las de prueba que publica Google. Siempre dejan pasar, así que no protegen los formularios."
+
+msgid "Get the keys of your domain at"
+msgstr "Las claves de tu dominio se piden en"
