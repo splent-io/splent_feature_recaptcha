@@ -7,11 +7,7 @@
     <h1 class="h3 mb-0">Captcha — Google reCAPTCHA</h1>
 </div>
 
-{% with messages = get_flashed_messages(with_categories=true) %}
-    {% for category, message in messages %}
-        <div class="alert alert-{{ 'danger' if category == 'danger' else 'success' }} py-2">{{ message }}</div>
-    {% endfor %}
-{% endwith %}
+{{ flashes() }}
 
 <form method="POST">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
